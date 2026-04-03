@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.A.I – Honor Academic Institution | Kết Nối Tinh Hoa Học Thuật Toàn Cầu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red: #BA312E;
+    --red-dark: #8f1f1d;
+    --red-light: #d4453f;
+    --navy: #071830;
+    --navy-mid: #0d2545;
+    --navy-light: #1a3a6b;
+    --cream: #f8f4ef;
+    --gold: #c9a84c;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light: #f0f2f5;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    background: rgba(7, 24, 48, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(186,49,46,0.3);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo-badge {
+    width: 44px; height: 44px;
+    background: var(--red);
+    clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 900;
+    color: white; letter-spacing: 0.5px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    line-height: 1.1;
+  }
+
+  .nav-logo-text span:first-child {
+    display: block; font-size: 18px; font-weight: 700; letter-spacing: 2px;
+  }
+
+  .nav-logo-text span:last-child {
+    display: block; font-size: 9px; font-weight: 300; letter-spacing: 3px;
+    color: rgba(255,255,255,0.6); text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--red);
+    transform: scaleX(0); transition: transform 0.25s;
+  }
+
+  .nav-links a:hover { color: white; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--red);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    letter-spacing: 1.5px !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-dark) !important; }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; transition: all 0.3s; }
+
+  /* ─── HERO ─────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(186,49,46,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 40%);
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow-line {
+    width: 40px; height: 1px; background: var(--red);
+  }
+
+  .hero-eyebrow span {
+    color: var(--red);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hero-title-accent {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 44px;
+  }
+
+  .hero-cta-group {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--red);
+    color: white;
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    border: 2px solid var(--red);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--red);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: white;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(186,49,46,0.2) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  .hero-image-container {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+
+  .hero-image-container img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+    filter: grayscale(30%);
+  }
+
+  .hero-stats-card {
+    position: absolute; bottom: 60px; left: 40px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 28px 32px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: white; line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-num span { color: var(--red); }
+
+  .stat-label {
+    font-size: 10px; font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  .hero-badge {
+    position: absolute; top: 60px; right: 40px;
+    background: var(--red);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 2px;
+    z-index: 3;
+    text-align: center;
+  }
+
+  .hero-badge p:first-child {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2px;
+  }
+
+  .hero-badge p:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+  }
+
+  /* ─── PARTNERS TICKER ─────────────────────────── */
+  .partners-bar {
+    background: var(--cream);
+    padding: 20px 0;
+    border-top: 1px solid rgba(186,49,46,0.15);
+    border-bottom: 1px solid rgba(186,49,46,0.15);
+    overflow: hidden;
+  }
+
+  .ticker-wrapper {
+    display: flex; gap: 80px;
+    animation: ticker 20s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    white-space: nowrap;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--navy);
+    opacity: 0.5;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .ticker-dot { width: 4px; height: 4px; background: var(--red); border-radius: 50%; }
+
+  /* ─── SECTION BASE ────────────────────────────── */
+  section { position: relative; }
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; font-weight: 700;
+    color: rgba(186,49,46,0.08);
+    line-height: 1; flex-shrink: 0;
+    margin-top: -10px;
+  }
+
+  .section-title-block {}
+
+  .section-eyebrow {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .section-title-light { color: white; }
+
+  /* ─── MISSION ─────────────────────────────────── */
+  #mission {
+    padding: 120px 0;
+    background: white;
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .mission-left {}
+
+  .mission-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+    border-left: 3px solid var(--red);
+    padding-left: 24px;
+    margin-bottom: 32px;
+  }
+
+  .mission-text {
+    font-size: 15px; line-height: 1.9;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .mission-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .mission-card {
+    background: var(--navy);
+    padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .mission-card:hover { background: var(--red); }
+
+  .mission-card:first-child { border-radius: 4px 0 0 0; }
+  .mission-card:nth-child(2) { border-radius: 0 4px 0 0; }
+  .mission-card:nth-child(3) { border-radius: 0 0 0 4px; }
+  .mission-card:last-child { border-radius: 0 0 4px 0; }
+
+  .mission-card-icon {
+    font-size: 28px; margin-bottom: 16px; display: block;
+  }
+
+  .mission-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: white; margin-bottom: 10px;
+  }
+
+  .mission-card p {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+
+  /* ─── PROGRAMS ────────────────────────────────── */
+  #programs {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .program-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid rgba(7,24,48,0.08);
+    position: relative;
+  }
+
+  .program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(7,24,48,0.12);
+  }
+
+  .program-card-top {
+    height: 8px;
+    background: var(--red);
+  }
+
+  .program-card-body { padding: 36px 32px; }
+
+  .program-level {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .program-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px; line-height: 1.3;
+  }
+
+  .program-card p {
+    font-size: 14px; color: var(--gray);
+    line-height: 1.7; margin-bottom: 28px;
+  }
+
+  .program-meta {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-bottom: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--light);
+  }
+
+  .program-meta-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--gray);
+  }
+
+  .program-meta-item span:first-child {
+    width: 20px; text-align: center; font-size: 14px;
+  }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--navy);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { color: var(--red); gap: 14px; }
+
+  .programs-cta-center {
+    text-align: center; margin-top: 16px;
+  }
+
+  .btn-primary-dark {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy);
+    color: white;
+    padding: 16px 40px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    border: 2px solid var(--navy);
+  }
+
+  .btn-primary-dark:hover { background: var(--red); border-color: var(--red); }
+
+  /* ─── WHY HAI ─────────────────────────────────── */
+  #why {
+    padding: 120px 0;
+    background: var(--navy);
+    overflow: hidden;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-left {}
+
+  .why-features {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .why-feature {
+    display: flex; gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .why-feature:hover .why-feature-num { color: var(--red); }
+
+  .why-feature-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: rgba(255,255,255,0.1);
+    line-height: 1; flex-shrink: 0;
+    transition: color 0.3s;
+  }
+
+  .why-feature-content {}
+
+  .why-feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; font-weight: 700;
+    color: white; margin-bottom: 8px;
+  }
+
+  .why-feature p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  .why-right {
+    position: relative;
+  }
+
+  .why-image-frame {
+    position: relative;
+  }
+
+  .why-image-frame::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 100%; height: 100%;
+    border: 2px solid rgba(186,49,46,0.3);
+    border-radius: 4px;
+  }
+
+  .why-image-inner {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--navy-light) 100%);
+    border-radius: 4px;
+    padding: 60px 40px;
+    position: relative; z-index: 1;
+  }
+
+  .slogan-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .slogan-display em { color: var(--gold); font-style: italic; }
+
+  .slogan-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .accreditation-list {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .accreditation-tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ─── PARTNERS ────────────────────────────────── */
+  #partners {
+    padding: 100px 0;
+    background: white;
+  }
+
+  .partners-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .partner-card {
+    border: 1px solid var(--light);
+    border-radius: 4px;
+    padding: 40px 32px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+
+  .partner-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .partner-card:hover::before { transform: scaleX(1); }
+  .partner-card:hover { box-shadow: 0 16px 40px rgba(7,24,48,0.08); }
+
+  .partner-country {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .partner-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .partner-card p {
+    font-size: 13px; color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ─── TESTIMONIAL / IMPACT ────────────────────── */
+  #impact {
+    padding: 120px 0;
+    background: var(--red);
+    text-align: center;
+  }
+
+  .impact-inner { max-width: 800px; margin: 0 auto; padding: 0 60px; }
+
+  .impact-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px; line-height: 0.5;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 32px;
+  }
+
+  .impact-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-style: italic;
+    color: white; line-height: 1.5;
+    margin-bottom: 32px;
+  }
+
+  .impact-author {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 64px;
+  }
+
+  .impact-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .impact-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: white; line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .impact-stat-label {
+    font-size: 11px; font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  /* ─── TEAM ────────────────────────────────────── */
+  #team {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .team-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .team-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(7,24,48,0.1); }
+
+  .team-card-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .team-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700;
+    color: rgba(255,255,255,0.15);
+    user-select: none;
+  }
+
+  .team-flag {
+    position: absolute; bottom: 16px; right: 16px;
+    font-size: 24px;
+  }
+
+  .team-card-body { padding: 24px 24px 28px; }
+
+  .team-role {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 6px;
+  }
+
+  .team-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+
+  .team-card p {
+    font-size: 12px; color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA BAND ────────────────────────────────── */
+  #cta-band {
+    padding: 100px 0;
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .cta-band-inner { max-width: 700px; margin: 0 auto; padding: 0 60px; }
+
+  .cta-band-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 20px;
+  }
+
+  .cta-band-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; color: white;
+    line-height: 1.2; margin-bottom: 16px;
+  }
+
+  .cta-band-title em { color: var(--red); font-style: normal; }
+
+  .cta-band-sub {
+    font-size: 15px; color: rgba(255,255,255,0.55);
+    line-height: 1.7; margin-bottom: 44px;
+  }
+
+  .cta-band-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: #030d1c;
+    padding: 80px 0 40px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand {}
+
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: white; letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .footer-logo-sub {
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 20px;
+  }
+
+  .footer-brand p {
+    font-size: 13px; line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .footer-contact {
+    margin-top: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .footer-contact a {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+
+  .footer-contact a:hover { color: white; }
+
+  .footer-col h4 {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col ul a {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 60px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .footer-bottom-right {
+    display: flex; gap: 24px;
+  }
+
+  .footer-bottom-right a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-bottom-right a:hover { color: white; }
+
+  /* ─── MOBILE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { display: none; }
+
+    .section-container { padding: 0 24px; }
+    .mission-grid { grid-template-columns: 1fr; gap: 48px; }
+    .mission-right { grid-template-columns: 1fr 1fr; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .partners-cards { grid-template-columns: 1fr; }
+    .impact-stats { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .impact-inner { padding: 0 24px; }
+    .cta-band-inner { padding: 0 24px; }
+  }
+
+  @media (max-width: 560px) {
+    .mission-right { grid-template-columns: 1fr; }
+    .impact-stats { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-cta-group { flex-direction: column; }
+    .cta-band-buttons { flex-direction: column; align-items: center; }
+  }
+
+  /* ─── ANIMATIONS ──────────────────────────────── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-badge">H.A.I</div>
+    <div class="nav-logo-text">
+      <span>HONOR A.I</span>
+      <span>Academic Institution</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#mission">Về Chúng Tôi</a></li>
+    <li><a href="#programs">Chương Trình</a></li>
+    <li><a href="#why">Vì Sao H.A.I</a></li>
+    <li><a href="#partners">Đối Tác</a></li>
+    <li><a href="#team">Đội Ngũ</a></li>
+    <li><a href="#cta-band" class="nav-cta">Tư Vấn Ngay</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Eliteness & Liberality</span>
+    </div>
+
+    <h1 class="hero-title">
+      Mở Khóa<br>
+      <span class="hero-title-accent">Trí Tuệ</span><br>
+      Toàn Cầu
+    </h1>
+
+    <p class="hero-subtitle">Unlock Global Wisdom. Elevate Your Personal Worth.</p>
+
+    <p class="hero-desc">
+      H.A.I kết nối các chương trình đại học và sau đại học quốc tế uy tín về Việt Nam — giúp bạn tiếp cận tinh hoa học thuật thế giới ngay tại nhà.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#programs" class="btn-primary">Khám Phá Chương Trình →</a>
+      <a href="#cta-band" class="btn-secondary">Đăng Ký Tư Vấn</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-container">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&q=80" alt="Graduation">
+    </div>
+
+    <div class="hero-badge">
+      <p>Thành lập</p>
+      <p>2023 · HCMC</p>
+    </div>
+
+    <div class="hero-stats-card">
+      <div class="stat-item">
+        <div class="stat-num">03<span>+</span></div>
+        <div class="stat-label">Đối tác Quốc tế</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Tổ chức Kiểm định</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3<span></span></div>
+        <div class="stat-label">Cấp độ Chương trình</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Hybrid Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="partners-bar">
+  <div class="ticker-wrapper">
+    <span class="ticker-item"><span class="ticker-dot"></span>ASIC UK</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>G.E.T.Q.A</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>OTHM</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>STADT ZUG</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>SVEB-FSEA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UK@ENIC</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>EURASHE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>EAHEA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>CHME</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ISO</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UNESCO</span>
+    <!-- repeat -->
+    <span class="ticker-item"><span class="ticker-dot"></span>ASIC UK</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>G.E.T.Q.A</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>OTHM</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>STADT ZUG</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>SVEB-FSEA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UK@ENIC</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>EURASHE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>EAHEA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>CHME</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ISO</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UNESCO</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="section-container">
+    <div class="section-header fade-up">
+      <div class="section-number">01</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Honor Academic Institution</div>
+        <h2 class="section-title">Sứ Mệnh &<br>Tầm Nhìn</h2>
+      </div>
+    </div>
+
+    <div class="mission-grid">
+      <div class="mission-left fade-up">
+        <p class="mission-quote">
+          "Mang tinh hoa học thuật toàn cầu về Việt Nam — khai phóng tư duy, nâng tầm giá trị bản thân."
+        </p>
+        <p class="mission-text">
+          Được thành lập năm 2023, H.A.I là đại diện hợp pháp kết nối các chương trình đào tạo đại học và sau đại học quốc tế uy tín, được kiểm định chất lượng cao bởi các tổ chức hàng đầu thế giới.
+        </p>
+        <p class="mission-text">
+          Áp dụng phương pháp <strong>Hybrid Learning</strong> và triết lý <strong>Flat Education</strong>, H.A.I giúp học viên Việt Nam tiếp cận giáo dục tinh hoa ngay tại nơi sinh sống, tiết kiệm thời gian và chi phí.
+        </p>
+        <br>
+        <a href="#cta-band" class="btn-outline">Tìm Hiểu Thêm →</a>
+      </div>
+
+      <div class="mission-right fade-up fade-up-delay-2">
+        <div class="mission-card">
+          <span class="mission-card-icon">🏅</span>
+          <h3>Uy Tín</h3>
+          <p>Hợp tác với các viện đào tạo được công nhận toàn cầu bởi ASIC UK, UNESCO, ISO và hơn 10 tổ chức kiểm định quốc tế.</p>
+        </div>
+        <div class="mission-card">
+          <span class="mission-card-icon">🔬</span>
+          <h3>Đổi Mới</h3>
+          <p>Mô hình Hybrid Learning kết hợp Live Class trực tuyến và trợ giảng địa phương — học linh hoạt, hiệu quả cao nhất.</p>
+        </div>
+        <div class="mission-card">
+          <span class="mission-card-icon">🤝</span>
+          <h3>Tận Tâm</h3>
+          <p>Hỗ trợ tiếng Anh học thuật, workshop định kỳ, và đồng hành cùng học viên trong suốt hành trình học tập.</p>
+        </div>
+        <div class="mission-card">
+          <span class="mission-card-icon">🌏</span>
+          <h3>Khai Phóng</h3>
+          <p>Tư duy khai phóng (Liberal Education) — nền tảng để mỗi cá nhân khám phá bản thân và phát triển bền vững.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-container">
+    <div class="section-header fade-up">
+      <div class="section-number">02</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Chương Trình Đào Tạo</div>
+        <h2 class="section-title">Từ Cử Nhân<br>Đến Tiến Sĩ</h2>
+      </div>
+    </div>
+
+    <div class="programs-grid">
+      <div class="program-card fade-up">
+        <div class="program-card-top"></div>
+        <div class="program-card-body">
+          <div class="program-level">Cử Nhân · Undergraduate</div>
+          <h3>Bachelor's Degree (Top-Up)</h3>
+          <p>Hoàn thiện bằng cử nhân quốc tế trong 1 năm. Chương trình được công nhận theo chuẩn châu Âu EQF.</p>
+          <div class="program-meta">
+            <div class="program-meta-item"><span>⏱</span><span>12 tháng</span></div>
+            <div class="program-meta-item"><span>💻</span><span>Hybrid – Trực tuyến & Trực tiếp</span></div>
+            <div class="program-meta-item"><span>🌐</span><span>Giảng dạy bằng tiếng Anh</span></div>
+          </div>
+          <a href="#cta-band" class="btn-outline">Tìm Hiểu Ngay →</a>
+        </div>
+      </div>
+
+      <div class="program-card fade-up fade-up-delay-1">
+        <div class="program-card-top" style="background: var(--navy);"></div>
+        <div class="program-card-body">
+          <div class="program-level" style="color: var(--navy-light);">Thạc Sĩ · Postgraduate</div>
+          <h3>MBA / MSc – Thạc Sĩ Quốc Tế</h3>
+          <p>Quản trị kinh doanh, Marketing, Supply Chain, AI... theo chương trình của các đại học Thụy Sĩ và Canada.</p>
+          <div class="program-meta">
+            <div class="program-meta-item"><span>⏱</span><span>18 – 24 tháng</span></div>
+            <div class="program-meta-item"><span>💻</span><span>Online với Live Class quốc tế</span></div>
+            <div class="program-meta-item"><span>🏛</span><span>SIMS Swiss · Glenn College</span></div>
+          </div>
+          <a href="#cta-band" class="btn-outline" style="border-color: var(--navy);">Tìm Hiểu Ngay →</a>
+        </div>
+      </div>
+
+      <div class="program-card fade-up fade-up-delay-2">
+        <div class="program-card-top" style="background: var(--gold);"></div>
+        <div class="program-card-body">
+          <div class="program-level" style="color: #a07c2a;">Tiến Sĩ · Doctorate</div>
+          <h3>DBA / PhD – Tiến Sĩ Quốc Tế</h3>
+          <p>Doctor of Business Administration và PhD theo hướng nghiên cứu chuyên sâu, phù hợp lãnh đạo và giảng viên.</p>
+          <div class="program-meta">
+            <div class="program-meta-item"><span>⏱</span><span>36 – 48 tháng</span></div>
+            <div class="program-meta-item"><span>💻</span><span>Hybrid – Nghiên cứu linh hoạt</span></div>
+            <div class="program-meta-item"><span>🏛</span><span>SIMS Swiss · Hoàng Nghiệp Edu</span></div>
+          </div>
+          <a href="#cta-band" class="btn-outline" style="border-color: var(--gold); color: #a07c2a;">Tìm Hiểu Ngay →</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+      <div class="program-card fade-up" style="display: flex; align-items: center; gap: 24px; padding: 0;">
+        <div class="program-card-top" style="position: absolute; display: none;"></div>
+        <div style="background: var(--navy); padding: 28px 24px; border-radius: 4px 0 0 4px; flex-shrink: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; width: 80px;">
+          <span style="font-size: 28px;">📜</span>
+        </div>
+        <div class="program-card-body" style="padding: 24px 24px 24px 0;">
+          <div class="program-level">Khoá Ngắn Hạn</div>
+          <h3 style="font-size: 17px;">Chứng Chỉ Chuyên Môn</h3>
+          <p style="font-size: 13px;">TESOL, Medical English, Business English, Digital Marketing – được cấp chứng chỉ bởi Glenn College & G.E.T.Q.A.</p>
+        </div>
+      </div>
+
+      <div style="background: var(--red); border-radius: 4px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center;">
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: white; margin-bottom: 16px; line-height: 1.4;">Không chắc chương trình nào phù hợp với bạn?</p>
+        <a href="#cta-band" class="btn-secondary" style="align-self: flex-start;">Nhận Tư Vấn Miễn Phí →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-container">
+    <div class="section-header fade-up">
+      <div class="section-number" style="color: rgba(255,255,255,0.05);">03</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Vì Sao Chọn H.A.I</div>
+        <h2 class="section-title section-title-light">Sự Khác Biệt<br>Của Chúng Tôi</h2>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-features">
+        <div class="why-feature fade-up">
+          <div class="why-feature-num">01</div>
+          <div class="why-feature-content">
+            <h3>Chương Trình Được Công Nhận Toàn Cầu</h3>
+            <p>Tất cả chương trình đều được kiểm định bởi ASIC UK, OTHM, G.E.T.Q.A và các tổ chức quốc tế uy tín — giá trị bằng cấp được công nhận trên toàn thế giới.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-up fade-up-delay-1">
+          <div class="why-feature-num">02</div>
+          <div class="why-feature-content">
+            <h3>Học Hybrid – Không Cần Xuất Cảnh</h3>
+            <p>Kết hợp Live Class với giảng viên quốc tế và trợ giảng Việt Nam — linh hoạt vừa học vừa làm, tiết kiệm chi phí di chuyển và sinh hoạt.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-up fade-up-delay-2">
+          <div class="why-feature-num">03</div>
+          <div class="why-feature-content">
+            <h3>Hỗ Trợ Học Thuật Tận Tâm</h3>
+            <p>Trợ giảng người Việt, workshop định kỳ, hỗ trợ tiếng Anh học thuật — H.A.I đồng hành cùng bạn trong từng giai đoạn của chương trình.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-up fade-up-delay-3">
+          <div class="why-feature-num">04</div>
+          <div class="why-feature-content">
+            <h3>Khai Phóng Tư Duy – Nâng Tầm Bản Thân</h3>
+            <p>Không chỉ là bằng cấp — H.A.I giúp bạn phát triển tư duy chiến lược, mở rộng mạng lưới toàn cầu và khẳng định giá trị cá nhân.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right fade-up fade-up-delay-2">
+        <div class="why-image-frame">
+          <div class="why-image-inner">
+            <p class="slogan-display">
+              <em>Tinh Hoa</em><br>
+              & Khai Phóng
+            </p>
+            <p class="slogan-sub">Eliteness & Liberality</p>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 28px;">Chương trình đào tạo bằng tiếng Anh theo khung năng lực châu Âu EQF & RQF, được công nhận bởi:</p>
+            <div class="accreditation-list">
+              <span class="accreditation-tag">ASIC UK</span>
+              <span class="accreditation-tag">G.E.T.Q.A</span>
+              <span class="accreditation-tag">OTHM</span>
+              <span class="accreditation-tag">EAHEA</span>
+              <span class="accreditation-tag">EURASHE</span>
+              <span class="accreditation-tag">ISO</span>
+              <span class="accreditation-tag">UNESCO</span>
+              <span class="accreditation-tag">EQF / RQF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="section-container">
+    <div class="section-header fade-up">
+      <div class="section-number">04</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Đối Tác Chiến Lược</div>
+        <h2 class="section-title">Đại Học &<br>Viện Đào Tạo</h2>
+      </div>
+    </div>
+
+    <div class="partners-cards">
+      <div class="partner-card fade-up">
+        <div class="partner-country">🇨🇭 Thụy Sĩ</div>
+        <h3>SIMS Swiss</h3>
+        <p>Swiss Institute of Management and Sciences — Toạ lạc tại Zug, Thụy Sĩ. Đào tạo từ cử nhân đến tiến sĩ. Tầm nhìn trở thành đại học quốc tế hàng đầu châu Âu về quản trị và khoa học.</p>
+        <br>
+        <a href="#cta-band" class="btn-outline">Xem Chương Trình →</a>
+      </div>
+
+      <div class="partner-card fade-up fade-up-delay-1">
+        <div class="partner-country">🇨🇦 Canada</div>
+        <h3>Glenn College</h3>
+        <p>Được công nhận bởi PTIB – Bộ Giáo dục Canada (EQA). Hơn 30.000 học viên quốc tế đã tốt nghiệp. Chuyên về TESOL, Medical English, Business English và Digital Marketing.</p>
+        <br>
+        <a href="#cta-band" class="btn-outline">Xem Chương Trình →</a>
+      </div>
+
+      <div class="partner-card fade-up fade-up-delay-2">
+        <div class="partner-country">🇺🇸 Hoa Kỳ</div>
+        <h3>Hoàng Nghiệp Edu</h3>
+        <p>Cầu nối văn hóa và học thuật giữa Hoa Kỳ và Đông Nam Á. Hỗ trợ nghiên cứu học thuật, xuất bản và tiếp cận các chương trình giáo dục tại Mỹ cho học giả Việt Nam.</p>
+        <br>
+        <a href="#cta-band" class="btn-outline">Xem Chương Trình →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT QUOTE -->
+<section id="impact">
+  <div class="impact-inner">
+    <div class="impact-quote-mark fade-up">"</div>
+    <p class="impact-quote fade-up">
+      H.A.I mong muốn thông qua con đường học tập khai phóng, giá trị thực của mỗi học viên đều được nâng cao — cả về kiến thức lẫn tầm giá trị bản thân.
+    </p>
+    <p class="impact-author fade-up">TS. Nguyễn Tiến Thành – Co-Founder & CEO, H.A.I</p>
+
+    <div class="impact-stats">
+      <div class="fade-up">
+        <div class="impact-stat-num">30K+</div>
+        <div class="impact-stat-label">Học Viên Toàn Cầu</div>
+      </div>
+      <div class="fade-up fade-up-delay-1">
+        <div class="impact-stat-num">10+</div>
+        <div class="impact-stat-label">Tổ Chức Kiểm Định</div>
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <div class="impact-stat-num">03</div>
+        <div class="impact-stat-label">Đối Tác Chiến Lược</div>
+      </div>
+      <div class="fade-up fade-up-delay-3">
+        <div class="impact-stat-num">100%</div>
+        <div class="impact-stat-label">Công Nhận Quốc Tế</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-container">
+    <div class="section-header fade-up">
+      <div class="section-number">05</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Đội Ngũ Lãnh Đạo</div>
+        <h2 class="section-title">Những Người<br>Đồng Hành</h2>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-card-image" style="background: linear-gradient(135deg, #071830 0%, #1a3a6b 100%);">
+          <div class="team-initials">TQA</div>
+          <div class="team-flag">🇻🇳</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-role">Founder & Chairman</div>
+          <h3>Trương Quang Ái</h3>
+          <p>DBA Supply Chain & PhD QTKD. Hơn 25 năm tại Coca-Cola, Novartis, FMC. Thỉnh giảng UEF, HUTECH, SIMS.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-1">
+        <div class="team-card-image" style="background: linear-gradient(135deg, #8f1f1d 0%, #BA312E 100%);">
+          <div class="team-initials">NTT</div>
+          <div class="team-flag">🏆</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-role">Co-Founder & CEO</div>
+          <h3>Nguyễn Tiến Thành</h3>
+          <p>DBA Marketing & PhD Quản trị Chiến lược. 10 năm giảng dạy HUTECH. 8 năm cố vấn chiến lược doanh nghiệp.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-2">
+        <div class="team-card-image" style="background: linear-gradient(135deg, #1a3a6b 0%, #071830 100%);">
+          <div class="team-initials">NTT</div>
+          <div class="team-flag">⭐</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-role">Student Service Director</div>
+          <h3>Nguyễn Thanh Trúc</h3>
+          <p>Cử nhân Ngôn ngữ học & Quản trị Văn phòng. 10 năm tư vấn khách hàng tại Coca-Cola và Farmacare.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-3">
+        <div class="team-card-image" style="background: linear-gradient(135deg, #c9a84c 20%, #8f6d1a 100%);">
+          <div class="team-initials">NMB</div>
+          <div class="team-flag">📊</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-role">Adm. Counseling Director</div>
+          <h3>Nguyễn Minh Bửu</h3>
+          <p>Cử nhân Quản trị Kinh doanh. Giám đốc phát triển kinh doanh Farmacare. Nguyên GĐ KD Xây dựng KPY.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="cta-band-inner">
+    <p class="cta-band-eyebrow fade-up">Bắt Đầu Hành Trình Của Bạn</p>
+    <h2 class="cta-band-title fade-up">
+      Chọn H.A.I —<br>Chọn <em>Khai Phóng</em>
+    </h2>
+    <p class="cta-band-sub fade-up">
+      Đội ngũ tư vấn của chúng tôi sẵn sàng hỗ trợ bạn tìm chương trình phù hợp nhất. Hoàn toàn miễn phí.
+    </p>
+    <div class="cta-band-buttons fade-up">
+      <a href="tel:0903373365" class="btn-primary">📞 Gọi Ngay: 0903-373-365</a>
+      <a href="mailto:support@hailearning.edu.vn" class="btn-secondary">✉ Gửi Email Tư Vấn</a>
+    </div>
+    <br><br>
+    <p style="color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 1px;">
+      🌐 www.hailearning.edu.vn &nbsp;·&nbsp; 📍 734 Lũy Bán Bích, Tân Phú, TP.HCM
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">H.A.I</div>
+      <div class="footer-logo-sub">Honor Academic Institution</div>
+      <p>Kết nối tinh hoa học thuật toàn cầu — giúp học viên Việt Nam tiếp cận giáo dục quốc tế chất lượng cao ngay tại nhà.</p>
+      <div class="footer-contact">
+        <a href="tel:0903373365">📞 0903-373-365</a>
+        <a href="mailto:support@hailearning.edu.vn">✉ support@hailearning.edu.vn</a>
+        <a href="#">🌐 www.hailearning.edu.vn</a>
+        <a href="#">📍 734 Lũy Bán Bích, Tân Phú, TP.HCM</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Chương Trình</h4>
+      <ul>
+        <li><a href="#">Cử Nhân (Top-Up)</a></li>
+        <li><a href="#">Thạc Sĩ MBA</a></li>
+        <li><a href="#">Tiến Sĩ DBA</a></li>
+        <li><a href="#">Chứng Chỉ Ngắn Hạn</a></li>
+        <li><a href="#">So Sánh Chương Trình</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Đối Tác</h4>
+      <ul>
+        <li><a href="#">SIMS Swiss</a></li>
+        <li><a href="#">Glenn College</a></li>
+        <li><a href="#">Hoàng Nghiệp Edu</a></li>
+        <li><a href="#">Kiểm Định Quốc Tế</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>H.A.I</h4>
+      <ul>
+        <li><a href="#">Về Chúng Tôi</a></li>
+        <li><a href="#">Đội Ngũ</a></li>
+        <li><a href="#">Sự Kiện & Workshop</a></li>
+        <li><a href="#">Bản Tin</a></li>
+        <li><a href="#">Liên Hệ</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Công ty TNHH Giáo dục và Quản lý H.A.I. All rights reserved.</span>
+    <div class="footer-bottom-right">
+      <a href="#">Chính sách Bảo mật</a>
+      <a href="#">Điều khoản Sử dụng</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.height = '66px';
+      nav.style.borderBottomColor = 'rgba(186,49,46,0.5)';
+    } else {
+      nav.style.height = '80px';
+      nav.style.borderBottomColor = 'rgba(186,49,46,0.3)';
+    }
+  });
+</script>
+
+</body>
+</html>
